@@ -1,6 +1,6 @@
 {
   "name": "react-native-web-docs",
-  "version": "0.22.0-rc.1",
+  "version": "0.22.0",
   "private": true,
   "description": "Documentation website for React Native for Web",
   "homepage": "https://github.com/react/react-native-web",
