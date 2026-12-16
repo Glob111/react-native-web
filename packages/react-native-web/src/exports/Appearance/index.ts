@@ -8,23 +8,23 @@
 
 'use client';
 
+import type * as RN from 'react-native';
+
 import canUseDOM from '../../modules/canUseDom';
 
-export type ColorSchemeName = 'light' | 'dark';
-
-type AppearanceListener = (preferences: {
-  colorScheme: ColorSchemeName;
-}) => void;
+type AppearanceListener = (
+  preferences: RN.Appearance.AppearancePreferences
+) => void;
 
 const prefersDarkQuery: MediaQueryList | null =
   canUseDOM && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-color-scheme: dark)')
     : null;
 
-let colorSchemeOverride: ColorSchemeName | null = null;
+let colorSchemeOverride: RN.ColorSchemeName | null = null;
 const listeners = new Set<AppearanceListener>();
 
-function getColorScheme(): ColorSchemeName {
+function getColorScheme(): RN.ColorSchemeName {
   return colorSchemeOverride ?? (prefersDarkQuery?.matches ? 'dark' : 'light');
 }
 
@@ -44,7 +44,7 @@ prefersDarkQuery?.addEventListener('change', () => {
 const Appearance = {
   getColorScheme,
 
-  setColorScheme(colorScheme: ColorSchemeName | 'auto' | 'unspecified'): void {
+  setColorScheme(colorScheme) {
     if (canUseDOM) {
       const prevColorScheme = getColorScheme();
 
@@ -62,7 +62,7 @@ const Appearance = {
     }
   },
 
-  addChangeListener(listener: AppearanceListener): { remove: () => void } {
+  addChangeListener(listener) {
     listeners.add(listener);
 
     return {
@@ -71,6 +71,6 @@ const Appearance = {
       }
     };
   }
-};
+} satisfies typeof RN.Appearance;
 
 export default Appearance;

@@ -10,12 +10,13 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import type * as RN from 'react-native';
 
 import canUseDOM from '../../modules/canUseDom';
-import Dimensions, { type DisplayMetrics } from '../Dimensions';
+import Dimensions from '../Dimensions';
 
 // Matches the server render when `Dimensions.set` is not called
-const hydrationWindow: DisplayMetrics = {
+const hydrationWindow: RN.DisplayMetrics = {
   fontScale: 1,
   height: 0,
   scale: 1,
@@ -27,14 +28,16 @@ function subscribe(callback: () => void): () => void {
   return () => subscription.remove();
 }
 
-function getSnapshot(): DisplayMetrics {
+function getSnapshot(): RN.DisplayMetrics {
   return Dimensions.get('window');
 }
 
-function getServerSnapshot(): DisplayMetrics {
+function getServerSnapshot(): RN.DisplayMetrics {
   return canUseDOM ? hydrationWindow : Dimensions.get('window');
 }
 
-export default function useWindowDimensions(): DisplayMetrics {
+function useWindowDimensions(): RN.DisplayMetrics {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
+
+export default useWindowDimensions satisfies typeof RN.useWindowDimensions;

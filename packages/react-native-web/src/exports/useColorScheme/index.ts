@@ -9,21 +9,24 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import type * as RN from 'react-native';
 
-import Appearance, { type ColorSchemeName } from '../Appearance';
+import Appearance from '../Appearance';
 
 function subscribe(callback: () => void): () => void {
   return Appearance.addChangeListener(callback).remove;
 }
 
-function getServerSnapshot(): ColorSchemeName {
+function getServerSnapshot(): RN.ColorSchemeName {
   return 'light';
 }
 
-export default function useColorScheme(): ColorSchemeName {
+function useColorScheme(): RN.ColorSchemeName {
   return useSyncExternalStore(
     subscribe,
     Appearance.getColorScheme,
     getServerSnapshot
   );
 }
+
+export default useColorScheme satisfies typeof RN.useColorScheme;

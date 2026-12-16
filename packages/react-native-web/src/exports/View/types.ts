@@ -16,9 +16,10 @@ import type {
   UIEvent,
   WheelEvent
 } from 'react';
+import type * as RN from 'react-native';
 
 import type { ResponderEvent } from '../../modules/useResponderEvents/createResponderEvent';
-import type { ColorValue, GenericStyleProp, LayoutEvent } from '../../types';
+import type { ColorValue, LayoutEvent } from '../../types';
 import type {
   AnimationStyles,
   BorderStyles,
@@ -29,7 +30,7 @@ import type {
 } from '../../types/styles';
 
 type OverscrollBehaviorValue = 'auto' | 'contain' | 'none';
-type PointerEventsValue = 'box-none' | 'none' | 'box-only' | 'auto';
+type PointerEventsValue = NonNullable<RN.ViewProps['pointerEvents']>;
 
 export type GradientColorStop = {
   color: ColorValue;
@@ -117,7 +118,7 @@ export type AccessibilityProps = {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-level'?: number;
-  'aria-live'?: 'assertive' | 'off' | 'polite';
+  'aria-live'?: RN.ViewProps['aria-live'];
   'aria-modal'?: boolean;
   'aria-multiline'?: boolean;
   'aria-multiselectable'?: boolean;
@@ -144,21 +145,10 @@ export type AccessibilityProps = {
   accessibilityHint?: string;
   accessibilityLabel?: string;
   accessibilityLabelledBy?: string | Array<string>;
-  accessibilityLiveRegion?: 'assertive' | 'none' | 'polite';
+  accessibilityLiveRegion?: RN.ViewProps['accessibilityLiveRegion'];
   accessibilityRole?: string;
-  accessibilityState?: {
-    busy?: boolean;
-    checked?: boolean | 'mixed';
-    disabled?: boolean;
-    expanded?: boolean;
-    selected?: boolean;
-  };
-  accessibilityValue?: {
-    max?: number;
-    min?: number;
-    now?: number;
-    text?: string;
-  };
+  accessibilityState?: RN.AccessibilityState;
+  accessibilityValue?: RN.AccessibilityValue;
 };
 
 type FocusHandler = (e: FocusEvent<HTMLElement>) => void;
@@ -282,7 +272,7 @@ export type ViewProps = AccessibilityProps &
     lang?: string;
     nativeID?: string;
     pointerEvents?: PointerEventsValue;
-    style?: GenericStyleProp<ViewStyle>;
+    style?: RN.StyleProp<ViewStyle>;
     tabIndex?: 0 | -1;
     suppressHydrationWarning?: boolean;
     testID?: string;
