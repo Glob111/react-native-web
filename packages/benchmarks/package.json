@@ -25,6 +25,6 @@
     "@vitejs/plugin-react": "^6.3.1",
     "del-cli": "catalog:",
     "react-native": "catalog:",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }
