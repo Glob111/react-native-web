@@ -40,7 +40,7 @@ describe('Appearance', () => {
       vi.fn(() => mediaQueryList as unknown as MediaQueryList)
     );
     vi.resetModules();
-    Appearance = (await import('../index.js')).default;
+    Appearance = (await import('..')).default;
   });
 
   afterEach(() => {

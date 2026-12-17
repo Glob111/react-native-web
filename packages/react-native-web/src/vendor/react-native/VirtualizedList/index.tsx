@@ -43,7 +43,7 @@ import {
   VirtualizedListCellContextProvider,
   VirtualizedListContext,
   VirtualizedListContextProvider
-} from './VirtualizedListContext.js';
+} from './VirtualizedListContext';
 import type {
   FrameMetricProps,
   Item,

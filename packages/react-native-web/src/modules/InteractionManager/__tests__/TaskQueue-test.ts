@@ -31,7 +31,7 @@ describe('TaskQueue', () => {
 
   beforeEach(async () => {
     vi.resetModules();
-    const TaskQueue = (await import('../TaskQueue.js')).default;
+    const TaskQueue = (await import('../TaskQueue')).default;
     taskQueue = new TaskQueue();
     sequenceId = 0;
   });

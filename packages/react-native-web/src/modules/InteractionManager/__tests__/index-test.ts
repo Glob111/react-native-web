@@ -18,7 +18,7 @@ describe('InteractionManager', () => {
 
   beforeEach(async () => {
     vi.resetModules();
-    InteractionManager = (await import('../index.js')).default;
+    InteractionManager = (await import('..')).default;
   });
 
   test('run tasks asynchronously when there are interactions', () => {

@@ -15,7 +15,7 @@ import StyleSheet from '../../../exports/StyleSheet';
 import View, { type ViewProps } from '../../../exports/View';
 import type { LayoutEvent, Nullable } from '../../../types';
 import type { FocusEvent } from '../Types/CoreEventTypes';
-import { VirtualizedListCellContextProvider } from './VirtualizedListContext.js';
+import { VirtualizedListCellContextProvider } from './VirtualizedListContext';
 import type {
   CellRendererProps,
   RenderItemProps,
