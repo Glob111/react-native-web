@@ -41,7 +41,6 @@ export type TouchHistory = Readonly<MutableTouchHistory>;
  * when touches end and start again.
  */
 
-const __DEV__ = process.env.NODE_ENV !== 'production';
 const MAX_TOUCH_BANK = 20;
 
 /**
@@ -80,7 +79,7 @@ function getTouchIdentifier({ identifier }: Touch): number {
   if (identifier == null) {
     console.error('Touch object is missing identifier.');
   }
-  if (__DEV__) {
+  if (process.env.NODE_ENV !== 'production') {
     if (identifier > MAX_TOUCH_BANK) {
       console.error(
         'Touch identifier %s is greater than maximum supported %s which causes ' +
@@ -210,7 +209,7 @@ export class ResponderTouchHistoryStore {
             break;
           }
         }
-        if (__DEV__) {
+        if (process.env.NODE_ENV !== 'production') {
           const activeRecord = touchBank[touchHistory.indexOfSingleActiveTouch];
           if (!activeRecord?.touchActive) {
             console.error('Cannot find single active touch.');

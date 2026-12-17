@@ -26,8 +26,6 @@ export type EventConfig = {
   useNativeDriver: boolean;
 };
 
-const __DEV__ = process.env.NODE_ENV !== 'production';
-
 export function attachNativeEvent(
   viewRef: Nullable<number>,
   eventName: string,
@@ -200,7 +198,7 @@ export class AnimatedEvent {
 
   __getHandler(): AnimatedEventHandler {
     if (this.__isNative) {
-      if (__DEV__) {
+      if (process.env.NODE_ENV !== 'production') {
         let validatedMapping = false;
         return (...args) => {
           if (!validatedMapping) {
@@ -216,7 +214,7 @@ export class AnimatedEvent {
 
     let validatedMapping = false;
     return (...args) => {
-      if (__DEV__ && !validatedMapping) {
+      if (process.env.NODE_ENV !== 'production' && !validatedMapping) {
         validateMapping(this._argMapping, args);
         validatedMapping = true;
       }

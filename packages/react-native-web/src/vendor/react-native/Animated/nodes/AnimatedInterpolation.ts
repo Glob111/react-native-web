@@ -16,8 +16,6 @@ import NativeAnimatedHelper from '../NativeAnimatedHelper';
 import type AnimatedNode from './AnimatedNode';
 import AnimatedWithChildren from './AnimatedWithChildren';
 
-const __DEV__ = process.env.NODE_ENV !== 'production';
-
 type ExtrapolateType = 'extend' | 'identity' | 'clamp';
 
 export type InterpolationConfigType<OutputT extends number | string> =
@@ -52,7 +50,7 @@ function createInterpolation(
 
   const inputRange = config.inputRange;
 
-  if (__DEV__) {
+  if (process.env.NODE_ENV !== 'production') {
     checkInfiniteRange('outputRange', outputRange);
     checkInfiniteRange('inputRange', inputRange);
     checkValidInputRange(inputRange);
@@ -343,7 +341,7 @@ class AnimatedInterpolation<
   }
 
   __getNativeConfig(): Record<string, unknown> {
-    if (__DEV__) {
+    if (process.env.NODE_ENV !== 'production') {
       NativeAnimatedHelper.validateInterpolation(this._config);
     }
 

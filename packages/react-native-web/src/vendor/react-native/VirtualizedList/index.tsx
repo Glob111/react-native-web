@@ -55,8 +55,6 @@ import type {
 
 export type { RenderItemProps, RenderItemType, Separators };
 
-const __DEV__ = process.env.NODE_ENV !== 'production';
-
 const ON_EDGE_REACHED_EPSILON = 0.001;
 
 let _usedIndexForKey = false;
@@ -624,7 +622,7 @@ class VirtualizedList extends StateSafePureComponent<Props, State> {
       this._hasWarned.initialScrollIndex = true;
     }
 
-    if (__DEV__ && !this._hasWarned.flexWrap) {
+    if (process.env.NODE_ENV !== 'production' && !this._hasWarned.flexWrap) {
       const flatStyles = StyleSheet.flatten(this.props.contentContainerStyle);
       if (flatStyles != null && flatStyles.flexWrap === 'wrap') {
         console.warn(
@@ -1222,7 +1220,7 @@ class VirtualizedList extends StateSafePureComponent<Props, State> {
     );
     let ret: ReactNode = innerRet;
     /* https://github.com/react/react-native-web/issues/2239: Re-enable when ScrollView.Context.Consumer is available.
-    if (__DEV__) {
+    if (process.env.NODE_ENV !== 'production') {
       ret = (
         <ScrollView.Context.Consumer>
           {scrollContext => {

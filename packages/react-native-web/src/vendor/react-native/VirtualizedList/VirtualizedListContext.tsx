@@ -13,8 +13,6 @@ import { createContext, useContext, useMemo } from 'react';
 import type { Nullable } from '../../../types';
 import type VirtualizedList from '../VirtualizedList';
 
-const __DEV__ = process.env.NODE_ENV !== 'production';
-
 type Context = Readonly<{
   cellKey: Nullable<string>;
   getScrollMetrics: () => {
@@ -38,7 +36,7 @@ type Context = Readonly<{
 
 export const VirtualizedListContext: ReactContext<Nullable<Context>> =
   createContext<Nullable<Context>>(null);
-if (__DEV__) {
+if (process.env.NODE_ENV !== 'production') {
   VirtualizedListContext.displayName = 'VirtualizedListContext';
 }
 
